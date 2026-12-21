@@ -42,7 +42,7 @@ details.past summary{cursor:pointer;color:var(--text-secondary);font-size:13.5px
 .empty{color:var(--text-muted);text-align:center;padding:24px}
 </style></head><body>
 <div class="portal" id="root"><div class="empty">Loading your shipments...</div></div>
-<script type="application/json" id="data">{"updated": "2026-11-20T18:37:57.384970+00:00", "portals": {}}</script>
+<script type="application/json" id="data">{"updated": "2026-12-21T20:00:16.471796+00:00", "portals": {}}</script>
 <script>
 (function(){"use strict";
 var $=function(id){return document.getElementById(id);};
@@ -53,7 +53,7 @@ function transportLabel(m){return m==='Air freight'?'Flight number':m==='Domesti
 function stages(m){return m==='Domestic truck'?['Booked','Picked up','In transit','Delivered']:['Booked','Departed','Arrived','Customs cleared','Delivered'];}
 function stageOf(s){var last=stages(s.mode).length-1;
   if(s.status==='Delivered')return last;
-  if(s.status==='At Port / Customs')return 2;
+  if(s.status==='At Port / Customs')return s.cleared?Math.min(3,last):2;
   if(s.status==='In Transit'){if(/customs released/i.test(s.clientNote||''))return Math.min(3,last);return s.mode==='Domestic truck'?2:1;}
   return 0;}
 var TE=new TextEncoder(),TD=new TextDecoder();
